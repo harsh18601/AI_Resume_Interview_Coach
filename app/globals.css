@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-background: oklch(0.1 0.02 240);
+  --color-foreground: oklch(0.98 0.01 240);
+  --color-primary: oklch(0.6 0.18 260);
+  --color-secondary: oklch(0.4 0.15 280);
+  --color-accent: oklch(0.7 0.2 300);
+  --color-card: oklch(0.15 0.03 240);
+  --color-border: oklch(0.25 0.04 240);
+}
+
+:root {
+  --background: var(--color-background);
+  --foreground: var(--color-foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-lg border border-white/10;
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-secondary;
+}
+
+.gradient-bg {
+  @apply bg-gradient-to-br from-background via-black to-primary;
+}

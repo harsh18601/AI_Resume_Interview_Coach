@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String      @id @default(cuid())
+  name          String?
+  email         String      @unique
+  password_hash String
+  created_at    DateTime    @default(now())
+  resumes       Resume[]
+  interviews    Interview[]
+}
+
+model Resume {
+  id          String   @id @default(cuid())
+  user_id     String
+  user        User     @relation(fields: [user_id], references: [id])
+  raw_text    String
+  parsed_json Json?
+  ats_score   Int?
+  created_at  DateTime @default(now())
+}
+
+model Interview {
+  id          String    @id @default(cuid())
+  user_id     String
+  user        User      @relation(fields: [user_id], references: [id])
+  role        String
+  transcript  String?
+  final_score Float?
+  created_at  DateTime  @default(now())
+  messages    Message[]
+}
+
+model Message {
+  id           String    @id @default(cuid())
+  interview_id String
+  interview    Interview @relation(fields: [interview_id], references: [id])
+  sender       String // "user" or "ai"
+  content      String
+  score        Float?
+  created_at   DateTime  @default(now())
+}
