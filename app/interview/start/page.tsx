@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Rocket, ShieldAlert, Cpu, Globe, Users, Trophy, ArrowRight, Loader2 } from "lucide-react";
 
-export default function InterviewStart() {
+function InterviewStartContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const resumeId = searchParams.get("resumeId");
@@ -103,5 +103,18 @@ export default function InterviewStart() {
                 </div>
             </div>
         </div>
+    );
+}
+
+export default function InterviewStart() {
+    return (
+        <Suspense fallback={
+            <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
+                <Loader2 className="w-10 h-10 animate-spin text-primary" />
+                <p className="text-white/40 font-bold animate-pulse">Loading interview configuration...</p>
+            </div>
+        }>
+            <InterviewStartContent />
+        </Suspense>
     );
 }
