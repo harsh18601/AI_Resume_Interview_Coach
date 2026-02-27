@@ -78,6 +78,3 @@ This project implements several advanced workarounds for modern Next.js environm
 - `/lib`: Singleton instances for OpenAI, Prisma, and core logic utilities.
 - `/prisma`: Database schema definition.
 - `/types`: Project-wide TypeScript interfaces.
-
----
-Developed with ❤️ by Antigravity AI
